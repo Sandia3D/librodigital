@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libro Digital</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📖 Libro Digital</h1>
+
+    <div id="toolbar">
+      <!-- Primera fila -->
+      <div class="toolbar-row">
+        <!-- Herramientas principales -->
+        <div class="tools-group">
+          <button id="drawBtn" onclick="setMode('draw')" class="active-mode">
+            <span class="tool-icon">✏️</span>Dibujar
+          </button>
+          <button id="eraseBtn" onclick="setMode('erase')">
+            <span class="tool-icon">🧽</span>Borrar
+          </button>
+          <button id="textBtn" onclick="setMode('text')">
+            <span class="tool-icon">🔤</span>Texto
+          </button>
+          <button id="moveBtn" onclick="setMode('move')">
+            <span class="tool-icon">✋</span>Mover
+          </button>
+        </div>
+
+        <div class="toolbar-separator"></div>
+
+        <!-- Control de color -->
+        <div class="color-control">
+          <span class="control-label">Color</span>
+          <label>Color</label>
+          <input type="color" id="colorPicker" value="#6c5ce7">
+        </div>
+
+        <!-- Control de grosor -->
+        <div class="color-control">
+          <span class="control-label">Grosor de línea de dibujo</span>
+          <label>Grosor</label>
+          <input type="number" id="sizePicker" min="1" max="20" value="3">
+        </div>
+      </div>
+
+      <!-- Segunda fila -->
+      <div class="toolbar-row">
+        <!-- Control del borrador -->
+        <div class="color-control">
+          <span class="control-label">Borrador</span>
+          <label>Borrador</label>
+          <input type="number" id="eraserSizePicker" min="5" max="50" value="15">
+        </div>
+
+        <div class="toolbar-separator"></div>
+
+        <!-- Controles de texto -->
+        <div class="text-controls">
+          <span class="control-label">Tamaño Texto</span>
+          <button onclick="decreaseFont()" class="btn-primary">🔽</button>
+          <button onclick="increaseFont()" class="btn-primary">🔼</button>
+        </div>
+
+        <div class="toolbar-separator"></div>
+
+        <!-- Botón limpiar -->
+        <button onclick="clearCanvas()" class="clear-btn">
+          <span class="tool-icon">🧹</span>Limpiar Todo
+        </button>
+      </div>
+    </div>
+
+    <canvas id="canvas" width="800" height="500"></canvas>
+    
+    <div class="instructions">
+      <p>💡 <strong>Consejos de uso:</strong> En modo Mover: Usa los puntos de los bordes para redimensionar y el centro para mover elementos</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
